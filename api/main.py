@@ -25,7 +25,9 @@ app = FastAPI(title="API Contrôle Vestimentaire ENSPY")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # À restreindre au domaine en production
+    allow_origins=["https://code-vestimentaire.vercel.app"],
+    # Développement : front Vite (ou "vite preview") sur ce PC ou ouvert depuis un téléphone du même Wi-Fi.
+    allow_origin_regex=r"http://(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+):(5173|4173)",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

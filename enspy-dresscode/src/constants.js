@@ -1,11 +1,14 @@
 import { CircleCheck, TriangleAlert, CircleX } from "lucide-react";
 
+// En production (npm run build), on appelle l'API déployée sur Vercel.
 // En développement, l'API est supposée tourner sur la même machine que le front.
 // Sur téléphone (http://IP-du-PC:5173), "localhost" désignerait le téléphone,
 // donc on reprend le nom d'hôte de la page. Surchargeable avec VITE_API_URL.
 export const API_URL =
   import.meta.env.VITE_API_URL ??
-  `http://${window.location.hostname}:8000/analyser-image`;
+  (import.meta.env.PROD
+    ? "https://code-vestimentaire-41vy-one.vercel.app/analyser-image"
+    : `http://${window.location.hostname}:8000/analyser-image`);
 
 // Couleurs de statut : verdict global en aplat (lisible au soleil),
 // cartes de zone en teinte claire avec bordure marquée.

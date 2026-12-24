@@ -12,7 +12,8 @@ npm install
 npm run dev -- --host   # --host pour l'ouvrir depuis un téléphone du même Wi-Fi
 ```
 
-L'API FastAPI doit tourner sur le port 8000 de la même machine. Pour une autre adresse :
+En développement, l'API FastAPI doit tourner sur le port 8000 de la même machine. En production
+(`npm run build`), l'interface appelle <https://code-vestimentaire-41vy-one.vercel.app>. Pour une autre adresse :
 créer `.env` avec `VITE_API_URL=https://mon-serveur/analyser-image`.
 
 ## Caméra

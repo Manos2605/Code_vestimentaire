@@ -21,6 +21,11 @@ Elle s'adresse aux agents de sécurité au portail et aux étudiants qui veulent
 
 Le dossier `enspy-dresscode` contient l'interface, faite avec React, Vite et Tailwind CSS. Le dossier `api` contient le serveur, fait avec FastAPI et Gemini. Le dossier `docs` regroupe les rapports et les maquettes.
 
+## Application en ligne
+
+- Interface : <https://code-vestimentaire.vercel.app/>
+- API : <https://code-vestimentaire-41vy-one.vercel.app/> (documentation sur [`/docs`](https://code-vestimentaire-41vy-one.vercel.app/docs))
+
 ## Lancer le projet
 
 Il faut Python 3.10 ou plus, Node.js et une clé API Gemini, à créer sur [Google AI Studio](https://aistudio.google.com/apikey).
