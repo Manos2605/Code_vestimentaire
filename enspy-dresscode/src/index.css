@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #1b365d;
+  --color-navy-dark: #132843;
+  --color-steel: #3a5f8a;
+  --color-gold: #c8963e;
+  --color-mist: #ebf1f6;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-mist font-sans text-slate-900 antialiased;
+    margin: 0;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-steel);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-navy px-5 text-base font-bold text-white transition hover:bg-navy-dark active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-navy bg-white px-5 text-base font-bold text-navy transition hover:bg-mist active:scale-[0.98];
+  }
+}
+
+/* Animations : elles montrent d'où l'on vient et où l'on va, sans faire attendre (≤ 320 ms).
+   Désactivées si l'utilisateur a demandé de réduire les animations. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Éléments qui apparaissent l'un après l'autre (zones de l'accueil et du verdict). */
+  .rise {
+    animation: rise 360ms ease-out backwards;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 320ms;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 240ms;
+  }
+
+  /* La photo se déplace d'un écran à l'autre sans se déformer. */
+  ::view-transition-old(photo),
+  ::view-transition-new(photo) {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Avancer : l'écran arrive de la droite. Revenir : de la gauche. */
+  [data-nav="forward"]::view-transition-new(screen) {
+    animation: screen-in 320ms cubic-bezier(0.2, 0, 0, 1) backwards;
+    --from: 40px;
+  }
+  [data-nav="back"]::view-transition-new(screen) {
+    animation: screen-in 320ms cubic-bezier(0.2, 0, 0, 1) backwards;
+    --from: -40px;
+  }
+
+  /* Règlement : la feuille monte puis redescend. */
+  ::view-transition-new(rules-sheet):only-child {
+    animation: sheet 320ms cubic-bezier(0.2, 0, 0, 1) backwards;
+  }
+  ::view-transition-old(rules-sheet):only-child {
+    animation: sheet 220ms ease-in reverse forwards;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes screen-in {
+    from {
+      opacity: 0;
+      transform: translateX(var(--from));
+    }
+  }
+  @keyframes sheet {
+    from {
+      opacity: 0;
+      transform: translateY(40%);
+    }
+  }
+}
